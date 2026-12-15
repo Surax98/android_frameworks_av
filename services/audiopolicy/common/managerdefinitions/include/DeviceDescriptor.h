@@ -280,8 +280,6 @@ public:
         return String8("");
     }
 
-    const AudioProfileVector& getSupportedProfiles() { return mSupportedProfiles; }
-
     /**
      * @brief checks if all devices in device vector are attached to the HwModule or not
      * @return true if all the devices in device vector are attached, otherwise false
@@ -297,9 +295,7 @@ protected:
     int     do_compare(const void* lhs, const void* rhs) const;
 private:
     void refreshTypes();
-    void refreshAudioProfiles();
     DeviceTypeSet mDeviceTypes;
-    AudioProfileVector mSupportedProfiles;
 };
 
 } // namespace android
