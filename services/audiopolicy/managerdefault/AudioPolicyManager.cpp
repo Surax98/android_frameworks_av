@@ -4462,7 +4462,8 @@ status_t AudioPolicyManager::setDevicesRoleForStrategy(product_strategy_t strate
     uint32_t delayMs = 0;
     if (strategy == mCommunnicationStrategy) {
         forceVolumeReeval = true;
-        delayMs = TOUCH_SOUND_FIXED_DELAY_MS;
+        // in a call, switching quickly matters more than the end of the touch sound
+        delayMs = isInCall() ? 0 : TOUCH_SOUND_FIXED_DELAY_MS;
         updateInputRouting();
     }
     updateCallAndOutputRouting(forceVolumeReeval, delayMs);
